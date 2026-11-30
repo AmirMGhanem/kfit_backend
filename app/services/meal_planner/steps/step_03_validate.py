@@ -8,7 +8,7 @@ must be exact (never trusted to the model):
   • per-meal calorie bands (R2): each main meal within its target ± tolerance,
     where position 1 = small (⅓) and position 2 = big (⅔)
   • snack folds into the big meal (R6): the big meal + snack must hit the big
-    target ± tolerance
+    target ± SNACK_COMBO_TOLERANCE (wider, so either snack size can fit)
   • the big meal must carry a built-in fat source (R5)
   • the whole day (meals + snack + free calories) lands in [min, max]
 
@@ -18,6 +18,7 @@ they live in the prompt, not here.
 
 from __future__ import annotations
 
+from app.services.meal_planner import config
 from app.services.meal_planner.schemas import (
     MealCandidate,
     MealProposal,
@@ -70,13 +71,15 @@ def validate(ctx: PlanContext, proposal: MealProposal) -> ValidationResult:
         if meal is None:
             structural_errors.append(f"missing meal at position {pos}")
             continue
+        with_snack = pos == big_pos and bool(snacks)
         got = meal.calories + (snack_cal if pos == big_pos else 0)
+        band = config.SNACK_COMBO_TOLERANCE if with_snack else tol
         label = "big" if pos == big_pos else f"meal {pos}"
-        if not (target - tol <= got <= target + tol):
+        if not (target - band <= got <= target + band):
             plus = " + snack" if pos == big_pos and snack_cal else ""
             calorie_errors.append(
                 f"{label} calories {got}{plus} outside "
-                f"{target}±{tol} ({target - tol}-{target + tol})"
+                f"{target}±{band} ({target - band}-{target + band})"
             )
 
     # 5. The big meal must carry a built-in fat source (R5). STRUCTURAL.

@@ -11,6 +11,7 @@ injected into the {rules} slot — fill AGENT_RULES when ready.
 
 from __future__ import annotations
 
+from app.services.meal_planner import config
 from app.services.meal_planner.llm.base import LLMClient, Message
 from app.services.meal_planner.schemas import MealProposal, PlanContext
 
@@ -51,7 +52,9 @@ Meals to choose (return one meal per position):
 Hard constraints (a plan breaking any of these is rejected and you'll be asked
 to fix it):
   • Only choose meal_id values from the catalog below.
-  • Each meal's calories must be within ±{tolerance} kcal of its target.
+  • Each meal's calories must be within ±{tolerance} kcal of its target
+    (with a snack: big meal + snack together within ±{combo_tolerance} kcal of
+    the big target).
   • {big_meal_rule}
   • {snack_rule}
 
@@ -114,8 +117,8 @@ def _fruit_line(ctx: PlanContext) -> str:
     if not ctx.targets.include_snack:
         return ""
     mapping = {
-        "daily": "Fruit preference: wants fruit daily — strongly prefer a snack that includes a fruit / carb source.",
-        "sometimes": "Fruit preference: fruit is okay occasionally — a fruit snack is acceptable but not required.",
+        "daily": "Fruit preference: wants fruit daily — choose the protein + fruit/carb snack whenever it fits the targets.",
+        "sometimes": "Fruit preference: fruit is welcome — prefer the protein + fruit/carb snack when it fits the targets.",
         "no": "Fruit preference: does NOT want fruit — pick a non-fruit snack (yogurt / protein drink / cheese / pastrama / etc.).",
         "no-preference": "Fruit preference: no preference — pick the most suitable snack for the targets and protein.",
     }
@@ -158,6 +161,7 @@ def build_messages(ctx: PlanContext) -> list[Message]:
         free_calories=t.free_calories,
         meal_plan_spec=spec,
         tolerance=t.tolerance,
+        combo_tolerance=config.SNACK_COMBO_TOLERANCE,
         big_meal_rule=_big_meal_rule(ctx),
         snack_rule=_snack_clause(ctx),
         rules=AGENT_RULES,

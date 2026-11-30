@@ -37,6 +37,11 @@ MEAL_SPLIT: tuple[float, float] = (1 / 3, 2 / 3)
 TOLERANCE_ABS: int = 50
 TOLERANCE_PCT: float = 0.03
 
+# R6 — the big meal + snack is checked against the big target with a wider band:
+# the snacks step by 100 kcal (140 vs 240), so ±50 let arithmetic, not the
+# client's fruit preference, pick the snack. The day window stays strict.
+SNACK_COMBO_TOLERANCE: int = 100
+
 # R4 — protein tiebreaker: within this calorie gap, prefer the option that adds
 # at least this many grams of protein.
 TIEBREAK_CALORIE_GAP: int = 50
