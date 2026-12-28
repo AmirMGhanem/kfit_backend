@@ -28,7 +28,9 @@ async def _find_or_create_client(
     first = str(answers.get("firstname") or answers.get("firstName") or "").strip()
     last = str(answers.get("lastname") or answers.get("lastName") or "").strip()
     full_name = f"{first} {last}".strip() or "Anonymous"
-    email = (answers.get("email") or None) and str(answers["email"]).strip().lower() or None
+    email = (
+        (answers.get("email") or None) and str(answers["email"]).strip().lower() or None
+    )
     phone = (answers.get("phone") or None) and str(answers["phone"]).strip() or None
 
     if email:
@@ -104,6 +106,7 @@ async def create_form_submission(
     session: AsyncSession,
     form: Form | None,
     answers: dict[str, str | list[str]],
+    revision: int | None = None,
 ) -> tuple[uuid.UUID, uuid.UUID | None, uuid.UUID | None]:
     """Save a submission for any form.
 
@@ -120,7 +123,9 @@ async def create_form_submission(
         if is_onboarding or has_contact
         else None
     )
-    revision_id = await forms.current_revision_id(session, form) if form else None
+    fields, revision_id = (
+        await forms.fields_as_seen(session, form, revision) if form else ([], None)
+    )
     submission = Submission(
         client_id=client.id if client else None,
         type=SubmissionType.onboarding if is_onboarding else SubmissionType.generic,
@@ -131,9 +136,7 @@ async def create_form_submission(
     session.add(submission)
     await session.flush()
     if form is not None:
-        await forms.store_values(
-            session, submission.id, await forms.load_fields(session, form.id), answers
-        )
+        await forms.store_values(session, submission.id, fields, answers)
     calculation_id = (
         await _maybe_create_calculation(session, submission, client, answers)
         if is_onboarding and client is not None

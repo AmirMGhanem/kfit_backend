@@ -98,7 +98,7 @@ async def submit(
 ) -> SubmissionOut:
     form = await _active_form(session, slug)
     _check_token(form, body.token, grace=SUBMIT_GRACE_SECONDS)
-    fields = await forms.load_fields(session, form.id)
+    fields, _ = await forms.fields_as_seen(session, form, body.revision)
     try:
         forms.validate_answers(fields, body.answers)
     except forms.FormError as e:
@@ -113,7 +113,7 @@ async def submit(
             raise HTTPException(422, {"errors": [f"missing {m}" for m in missing]})
 
     submission_id, client_id, calculation_id = await create_form_submission(
-        session, form, body.answers
+        session, form, body.answers, body.revision
     )
     if form.kind == FormKind.onboarding:
         background_tasks.add_task(run_analysis, submission_id)
