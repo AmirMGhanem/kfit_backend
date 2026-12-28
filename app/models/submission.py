@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 
 class SubmissionType(enum.Enum):
     onboarding = "onboarding"
+    generic = "generic"
 
 
 class Submission(Base, UUIDPKMixin):
@@ -27,6 +28,12 @@ class Submission(Base, UUIDPKMixin):
         SAEnum(SubmissionType, name="submissiontype"), nullable=False
     )
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    form_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("forms.id"), nullable=True, index=True
+    )
+    form_revision_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("form_revisions.id"), nullable=True
+    )
     submitted_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

@@ -14,6 +14,8 @@ from app.routers.calculations import router as calculations_router
 from app.routers.chat import router as chat_router
 from app.routers.clients import router as clients_router
 from app.routers.consultants import router as consultants_router
+from app.routers.forms import router as forms_router
+from app.routers.forms_admin import router as forms_admin_router
 from app.routers.free_calculations import router as free_calculations_router
 from app.routers.knowledge import router as knowledge_router
 from app.routers.meal_plans import router as meal_plans_router
@@ -65,6 +67,8 @@ app.include_router(notifications_router)
 app.include_router(uploads_router)
 app.include_router(submissions_router)
 app.include_router(onboarding_tokens_router)
+app.include_router(forms_router)
+app.include_router(forms_admin_router)
 
 
 @app.get("/health")

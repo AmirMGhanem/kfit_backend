@@ -50,6 +50,17 @@ jobs:
           envs: GHCR_TOKEN,ACTOR
           script: |
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+            set -e
+            C="docker compose -f $HOME/kfit/docker-compose.yml"
             docker pull ghcr.io/amirmghanem/kfit-backend:latest
-            docker compose -f ~/kfit/docker-compose.yml up -d --no-deps --force-recreate backend
-            docker compose -f ~/kfit/docker-compose.yml exec -T backend alembic upgrade head
+            # 1. Database backup before anything changes (keep the last 20).
+            mkdir -p ~/kfit/backups/db
+            B=~/kfit/backups/db/pre-deploy-$(date +%Y%m%d-%H%M%S)-${{ github.sha }}.dump
+            $C exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$B" < /dev/null
+            test -s "$B"
+            ls -1t ~/kfit/backups/db/pre-deploy-*.dump | tail -n +21 | xargs -r rm -f
+            # 2. Migrate with the NEW image while the OLD container keeps serving.
+            #    Migrations must stay additive so the old code keeps working.
+            $C run --rm --no-deps -T backend alembic upgrade head < /dev/null
+            # 3. Swap the container (a few seconds).
+            $C up -d --no-deps --force-recreate backend < /dev/null

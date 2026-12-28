@@ -2,6 +2,7 @@ from app.models.base import Base
 from app.models.calculation import Calculation, NutritionGoal, WorkType
 from app.models.chat import ChatConversation, ChatMessage
 from app.models.client import Client
+from app.models.form import Form, FormField, FormFieldValue, FormKind, FormRevision
 from app.models.free_calculation import FreeCalculation
 from app.models.knowledge import KnowledgeChunk, KnowledgeDocument
 from app.models.llm_request import LLMRequest
@@ -17,6 +18,11 @@ __all__ = [
     "ChatConversation",
     "ChatMessage",
     "Client",
+    "Form",
+    "FormField",
+    "FormFieldValue",
+    "FormKind",
+    "FormRevision",
     "FreeCalculation",
     "InsightStatus",
     "KnowledgeChunk",

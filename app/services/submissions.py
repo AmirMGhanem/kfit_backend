@@ -6,8 +6,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.calculation import Calculation, NutritionGoal, WorkType
 from app.models.client import Client, ClientStatus, Gender
+from app.models.form import Form, FormKind
 from app.models.submission import Submission, SubmissionType
 from app.services.calculator_extractor import extract as extract_calculator_inputs
+from app.services.forms import service as forms
 from app.services.nutrition_calculator import calculate as run_calculator
 
 
@@ -82,19 +84,60 @@ async def _maybe_create_calculation(
     return row.id
 
 
+async def onboarding_form(session: AsyncSession) -> Form | None:
+    return await session.scalar(select(Form).where(Form.kind == FormKind.onboarding))
+
+
 async def create_onboarding_submission(
     session: AsyncSession, answers: dict[str, str | list[str]]
 ) -> tuple[uuid.UUID, uuid.UUID, uuid.UUID | None]:
-    client = await _find_or_create_client(session, answers)
+    """Legacy /api/submissions/onboarding path (old landing builds)."""
+    form = await onboarding_form(session)
+    submission_id, client_id, calculation_id = await create_form_submission(
+        session, form, answers
+    )
+    assert client_id is not None  # onboarding always has a client
+    return submission_id, client_id, calculation_id
+
+
+async def create_form_submission(
+    session: AsyncSession,
+    form: Form | None,
+    answers: dict[str, str | list[str]],
+) -> tuple[uuid.UUID, uuid.UUID | None, uuid.UUID | None]:
+    """Save a submission for any form.
+
+    Onboarding (or form=None, the pre-forms fallback): find-or-create the client
+    and run the calorie calculator. Generic forms: link to the client the same
+    way (by email/phone), creating one when the form has contact details.
+    The raw answers always go to submissions.payload; answers to known fields
+    are also stored per question in form_field_values.
+    """
+    is_onboarding = form is None or form.kind == FormKind.onboarding
+    has_contact = bool(answers.get("email") or answers.get("phone"))
+    client = (
+        await _find_or_create_client(session, answers)
+        if is_onboarding or has_contact
+        else None
+    )
+    revision_id = await forms.current_revision_id(session, form) if form else None
     submission = Submission(
-        client_id=client.id,
-        type=SubmissionType.onboarding,
+        client_id=client.id if client else None,
+        type=SubmissionType.onboarding if is_onboarding else SubmissionType.generic,
         payload=answers,
+        form_id=form.id if form else None,
+        form_revision_id=revision_id,
     )
     session.add(submission)
     await session.flush()
-    calculation_id = await _maybe_create_calculation(
-        session, submission, client, answers
+    if form is not None:
+        await forms.store_values(
+            session, submission.id, await forms.load_fields(session, form.id), answers
+        )
+    calculation_id = (
+        await _maybe_create_calculation(session, submission, client, answers)
+        if is_onboarding and client is not None
+        else None
     )
     await session.commit()
-    return submission.id, client.id, calculation_id
+    return submission.id, client.id if client else None, calculation_id
