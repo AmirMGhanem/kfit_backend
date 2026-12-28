@@ -24,6 +24,7 @@ async def list_submissions(
             "id": str(s.id),
             "client_id": str(s.client_id) if s.client_id else None,
             "type": s.type.value,
+            "form_id": str(s.form_id) if s.form_id else None,
             "payload": s.payload,
             "submitted_at": s.submitted_at.isoformat(),
         }

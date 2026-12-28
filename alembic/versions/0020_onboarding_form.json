@@ -1,0 +1,1346 @@
+{
+ "form": {
+  "slug": "onboarding",
+  "name": "K.Fit — استبيان الإلتحاق",
+  "description": "أجب على بعض الأسئلة لنصمم لك برنامجاً غذائياً وتدريبياً مخصصاً",
+  "kind": "onboarding",
+  "requires_token": true,
+  "token_ttl_hours": 48,
+  "is_active": true,
+  "config": {
+   "meta": {
+    "title": "K.Fit — استبيان الإلتحاق",
+    "description": "أجب على بعض الأسئلة لنصمم لك برنامجاً غذائياً وتدريبياً مخصصاً"
+   },
+   "welcome": {
+    "headline": "ابنِ نسخة أقوى",
+    "headlineAccent": "من نفسك",
+    "subtext": "استبيان قصير يساعد فريق K.FIT يبني لك برنامج مناسب لجسمك، يومك، أكلك، هدفك ومستوى جاهزيتك — بدون حرمان وبدون تعقيد.",
+    "cta": "ابدأ الاستبيان الآن",
+    "tagline": "يستغرق التعبئة حوالي 7 دقائق · 11 خطوة"
+   },
+   "success": {
+    "headline": "وصلنا الاستبيان!",
+    "body": "شكراً لك. سيتواصل معك فريق K.Fit خلال 24 ساعة على ",
+    "contactFieldId": "phone"
+   },
+   "steps": [
+    {
+     "id": "personal-info",
+     "title": "المعلومات الشخصية",
+     "subtitle": "نحتاج لبعض التفاصيل الأساسية حتى نقدر نرتب ملفك ونخصص البرنامج بدقة.",
+     "nextStepName": "تفاصيل البرنامج"
+    },
+    {
+     "id": "program-details",
+     "title": "تفاصيل البرنامج",
+     "subtitle": "هون بنفهم كيف وصلت علينا وأي نوع متابعة ممكن يناسبك أكثر.",
+     "nextStepName": "المقاييس والصور"
+    },
+    {
+     "id": "measurements-and-photos",
+     "title": "المقاييس والصور",
+     "subtitle": "المقاييس والصور بتساعدنا نقيّم الوضع الحالي ونقيس التقدم بطريقة أدق من الميزان فقط.",
+     "nextStepName": "الهدف والتوقعات",
+     "note": "الصور سرية ومخصصة للفريق المهني فقط · صوّر الجسم كامل، بدون فلتر، بإضاءة واضحة، ومن غير سيلفي إذا أمكن."
+    },
+    {
+     "id": "goal-and-expectations",
+     "title": "الهدف والتوقعات",
+     "subtitle": "هون بنفهم شو بدك تحقق، وبنضبط التوقعات بطريقة واقعية ومناسبة لإلك.",
+     "nextStepName": "الصحة والملاحظات المهمة"
+    },
+    {
+     "id": "health-and-limitations",
+     "title": "الصحة والملاحظات المهمة",
+     "subtitle": "قبل ما نبني البرنامج، مهم نعرف أي شيء ممكن يؤثر على الأكل، الحركة، الطاقة أو الأمان.",
+     "nextStepName": "النشاط والرياضة"
+    },
+    {
+     "id": "activity-and-training",
+     "title": "النشاط والرياضة",
+     "subtitle": "هون بنفهم مستوى حركتك اليومية، وإذا الرياضة رح تكون جزء من الخطة.",
+     "nextStepName": "الجدول اليومي"
+    },
+    {
+     "id": "daily-schedule",
+     "title": "الجدول اليومي",
+     "subtitle": "وصف يومك الحقيقي يساعدنا نبني وجبات وتمارين تناسب حياتك، مش خطة نظرية.",
+     "nextStepName": "التغذية وتفضيلات الأكل"
+    },
+    {
+     "id": "nutrition-and-food",
+     "title": "التغذية وتفضيلات الأكل",
+     "subtitle": "هالأسئلة بتساعدنا نبني خطة أكل مناسبة لإلك، فيها مرونة وبدون حرمان.",
+     "nextStepName": "العادات والتحديات"
+    },
+    {
+     "id": "lifestyle-challenges-and-commitment",
+     "title": "العادات والتحديات",
+     "subtitle": "هون بنفهم وين ممكن تصعب عليك الطريق، عشان نعرف نرافقك صح من البداية.",
+     "nextStepName": "أسئلة خاصة للنساء"
+    },
+    {
+     "id": "female-health",
+     "title": "أسئلة خاصة للنساء",
+     "subtitle": "هالأسئلة بتساعدنا نفهم عوامل ممكن تأثر على الوزن، الشهية، الطاقة والتقدم خلال الشهر.",
+     "nextStepName": "المراجعة"
+    },
+    {
+     "id": "review",
+     "type": "review",
+     "title": "المراجعة والإرسال",
+     "subtitle": "راجع معلوماتك قبل الإرسال. سنتواصل معك خلال 24 ساعة."
+    }
+   ]
+  }
+ },
+ "fields": [
+  {
+   "name": "firstname",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "الاسم الشخصي",
+    "placeholder": "مثال: محمد",
+    "required": true,
+    "step": "personal-info"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 0
+  },
+  {
+   "name": "lastname",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "اسم العيلة",
+    "placeholder": "مثال: السعيد",
+    "required": true,
+    "step": "personal-info"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 1
+  },
+  {
+   "name": "id_number",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "رقم الهوية",
+    "placeholder": "أدخل رقم الهوية",
+    "required": true,
+    "validation": {
+     "digits": 9
+    },
+    "step": "personal-info"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 2
+  },
+  {
+   "name": "email",
+   "type": "email",
+   "options": null,
+   "config": {
+    "label": "البريد الإلكتروني",
+    "placeholder": "name@example.com",
+    "required": true,
+    "step": "personal-info"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 3
+  },
+  {
+   "name": "phone",
+   "type": "tel",
+   "options": null,
+   "config": {
+    "label": "رقم التلفون للمتابعة على الواتساب",
+    "placeholder": "0501234567",
+    "required": true,
+    "validation": {
+     "digits": 10
+    },
+    "step": "personal-info"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 4
+  },
+  {
+   "name": "city",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "من أي بلد؟",
+    "placeholder": "مثال: دالية الكرمل",
+    "required": true,
+    "step": "personal-info"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 5
+  },
+  {
+   "name": "date_of_birth",
+   "type": "date",
+   "options": null,
+   "config": {
+    "label": "تاريخ الميلاد",
+    "required": true,
+    "step": "personal-info"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 6
+  },
+  {
+   "name": "gender",
+   "type": "pills",
+   "options": [
+    {
+     "value": "male",
+     "label": "ذكر"
+    },
+    {
+     "value": "female",
+     "label": "أنثى"
+    }
+   ],
+   "config": {
+    "label": "الجنس",
+    "required": true,
+    "step": "personal-info"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 7
+  },
+  {
+   "name": "howFound",
+   "type": "pills",
+   "options": [
+    {
+     "value": "instagram",
+     "label": "إنستغرام"
+    },
+    {
+     "value": "facebook",
+     "label": "فيسبوك"
+    },
+    {
+     "value": "tiktok",
+     "label": "تيك توك"
+    },
+    {
+     "value": "referral",
+     "label": "عن طريق شخص بالبرنامج"
+    },
+    {
+     "value": "previous-client",
+     "label": "كنت معنا قبل"
+    },
+    {
+     "value": "other",
+     "label": "إشي ثاني"
+    }
+   ],
+   "config": {
+    "label": "كيف وصلت على K.FIT؟",
+    "required": false,
+    "step": "program-details"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 8
+  },
+  {
+   "name": "instagramHandle",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "إذا عندك إنستغرام، اكتب اسم الحساب",
+    "placeholder": "@username",
+    "required": false,
+    "step": "program-details"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 9
+  },
+  {
+   "name": "followupPeriod",
+   "type": "pills",
+   "options": [
+    {
+     "value": "4",
+     "label": "4 أشهر"
+    },
+    {
+     "value": "6",
+     "label": "6 أشهر"
+    },
+    {
+     "value": "12",
+     "label": "12 شهر"
+    }
+   ],
+   "config": {
+    "label": "فترة المتابعة اللي اشتركت فيها",
+    "required": true,
+    "step": "program-details"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 10
+  },
+  {
+   "name": "communicationStyle",
+   "type": "pills",
+   "options": [
+    {
+     "value": "intensive",
+     "label": "متابعة قريبة مع تواصل يومي واضح"
+    },
+    {
+     "value": "light",
+     "label": "متابعة أخف، بدون كثرة رسائل"
+    },
+    {
+     "value": "not-sure",
+     "label": "مش متأكد، خلّوا الفريق يقرر الأنسب إلي"
+    }
+   ],
+   "config": {
+    "label": "أي نوع متابعة بناسبك أكثر؟",
+    "required": true,
+    "step": "program-details"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 11
+  },
+  {
+   "name": "weight",
+   "type": "number",
+   "options": null,
+   "config": {
+    "label": "الوزن الحالي بالكيلو",
+    "placeholder": "75",
+    "required": true,
+    "validation": {
+     "min": 30,
+     "max": 300
+    },
+    "step": "measurements-and-photos"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 12
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "options": null,
+   "config": {
+    "label": "الطول بالسنتيمتر",
+    "placeholder": "175",
+    "required": true,
+    "validation": {
+     "min": 100,
+     "max": 250
+    },
+    "step": "measurements-and-photos"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 13
+  },
+  {
+   "name": "photoFront",
+   "type": "image-upload",
+   "options": null,
+   "config": {
+    "label": "صورة من الأمام",
+    "required": true,
+    "hint": "وقفة طبيعية · اليدين على الجانبين · الجسم كامل ظاهر",
+    "step": "measurements-and-photos"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 14
+  },
+  {
+   "name": "photoSide",
+   "type": "image-upload",
+   "options": null,
+   "config": {
+    "label": "صورة من الجنب",
+    "required": true,
+    "hint": "وقفة جانبية طبيعية · جسم مسترخٍ · الجسم كامل ظاهر",
+    "step": "measurements-and-photos"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 15
+  },
+  {
+   "name": "photoBack",
+   "type": "image-upload",
+   "options": null,
+   "config": {
+    "label": "صورة من الخلف",
+    "required": true,
+    "hint": "الظهر للكاميرا · جسم مسترخٍ · اليدين على الجانبين",
+    "step": "measurements-and-photos"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 16
+  },
+  {
+   "name": "nutritionGoal",
+   "type": "pills",
+   "options": [
+    {
+     "value": "weight-loss",
+     "label": "نزول وزن"
+    },
+    {
+     "value": "body-toning",
+     "label": "شد الجسم وتحسين الشكل"
+    },
+    {
+     "value": "muscle-gain",
+     "label": "بناء عضل"
+    },
+    {
+     "value": "health-energy",
+     "label": "تحسين الصحة والطاقة"
+    },
+    {
+     "value": "control-routine",
+     "label": "أرجع أسيطر على أكلي وروتيني"
+    }
+   ],
+   "config": {
+    "label": "شو هدفك الأساسي من البرنامج؟",
+    "required": true,
+    "step": "goal-and-expectations"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 17
+  },
+  {
+   "name": "goalDescription",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "احكيلي بكلماتك شو النتيجة اللي بدك توصللها",
+    "placeholder": "مثال: بدي أنزل وزن، ألبس لبس أرتاح فيه، أحس بخفة، وأرجع أسيطر على أكلي...",
+    "required": true,
+    "step": "goal-and-expectations"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 18
+  },
+  {
+   "name": "goalPhoto",
+   "type": "image-upload",
+   "options": null,
+   "config": {
+    "label": "إذا عندك صورة تقريبية للنتيجة اللي بتحب توصللها، ممكن ترفعها هون",
+    "required": false,
+    "step": "goal-and-expectations"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 19
+  },
+  {
+   "name": "healthIssues",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "في عندك إصابة، وجع، مشكلة صحية أو أي إشي لازم نعرفه قبل ما نبني البرنامج؟",
+    "placeholder": "مثال: ظهر، ركبة، ضغط، سكري، غدة، عمليات، حمل...",
+    "required": true,
+    "step": "health-and-limitations"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 20
+  },
+  {
+   "name": "medications",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "بتستعمل أدوية بشكل ثابت؟ إذا نعم، اكتب شو",
+    "placeholder": "إذا ما في أدوية اكتب: لا",
+    "required": true,
+    "step": "health-and-limitations"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 21
+  },
+  {
+   "name": "supplements",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "بتستعمل مكملات غذائية أو فيتامينات؟ إذا نعم، اكتب شو",
+    "placeholder": "مثال: بروتين، كرياتين، فيتامين D، أوميغا 3...",
+    "required": false,
+    "step": "health-and-limitations"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 22
+  },
+  {
+   "name": "activityLevel",
+   "type": "pills",
+   "options": [
+    {
+     "value": "very-low",
+     "label": "أغلب اليوم قعدة / مكتب / سيارة"
+    },
+    {
+     "value": "low",
+     "label": "حركة خفيفة خلال اليوم"
+    },
+    {
+     "value": "medium",
+     "label": "بتحرك وبمشي بشكل متوسط"
+    },
+    {
+     "value": "high",
+     "label": "شغلي أو يومي فيه حركة كثيرة"
+    }
+   ],
+   "config": {
+    "label": "كيف مستوى حركتك اليومية بدون الرياضة؟",
+    "required": true,
+    "step": "activity-and-training"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 23
+  },
+  {
+   "name": "jobDescription",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "احكيلي بإختصار عن طبيعة شغلك",
+    "placeholder": "مثال: ممرض بورديات، معلم، سواق، شغل مكتب، ربة بيت...",
+    "required": false,
+    "step": "activity-and-training"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 24
+  },
+  {
+   "name": "currentlyExercising",
+   "type": "pills",
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    }
+   ],
+   "config": {
+    "label": "هل تتمرن حاليًا؟",
+    "required": true,
+    "step": "activity-and-training"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 25
+  },
+  {
+   "name": "exerciseExperience",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "احكيلي شوي عن تجربتك بالرياضة",
+    "placeholder": "من قديش؟ كم مرة بالأسبوع؟ شو نوع التمرين؟",
+    "required": true,
+    "showIf": {
+     "field": "currentlyExercising",
+     "value": "yes"
+    },
+    "step": "activity-and-training"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 26
+  },
+  {
+   "name": "willExercise",
+   "type": "pills",
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    },
+    {
+     "value": "not-sure",
+     "label": "بعدني مش متأكد"
+    }
+   ],
+   "config": {
+    "label": "هل ناوي تتمرن خلال فترة المتابعة؟",
+    "required": true,
+    "step": "activity-and-training"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 27
+  },
+  {
+   "name": "exerciseDays",
+   "type": "pills",
+   "options": [
+    {
+     "value": "1",
+     "label": "يوم واحد"
+    },
+    {
+     "value": "2",
+     "label": "يومين"
+    },
+    {
+     "value": "3",
+     "label": "3 أيام"
+    },
+    {
+     "value": "4-plus",
+     "label": "4 أيام أو أكثر"
+    }
+   ],
+   "config": {
+    "label": "كم يوم بالأسبوع بتقدر تتمرن بشكل واقعي؟",
+    "required": true,
+    "showIf": {
+     "field": "willExercise",
+     "value": "yes"
+    },
+    "step": "activity-and-training"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 28
+  },
+  {
+   "name": "exerciseType",
+   "type": "pills",
+   "options": [
+    {
+     "value": "home",
+     "label": "بالبيت"
+    },
+    {
+     "value": "gym",
+     "label": "بالجيم"
+    },
+    {
+     "value": "walking",
+     "label": "مشي فقط"
+    },
+    {
+     "value": "mixed",
+     "label": "مدموج — بيت/جيم/مشي"
+    },
+    {
+     "value": "not-sure",
+     "label": "بعدني مش عارف"
+    }
+   ],
+   "config": {
+    "label": "وين أو كيف ناوي تتمرن؟",
+    "required": true,
+    "showIf": {
+     "field": "willExercise",
+     "value": "yes"
+    },
+    "step": "activity-and-training"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 29
+  },
+  {
+   "name": "additionalSportsInfo",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "في أي معلومات إضافية عن الرياضة، الحركة أو الإصابات بتحب نعرفها؟",
+    "placeholder": "أي تفاصيل بتحس إنها مهمة للفريق...",
+    "required": false,
+    "step": "activity-and-training"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 30
+  },
+  {
+   "name": "wakeUpTime",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "بأي ساعة بتصحى عادة؟",
+    "placeholder": "مثال: 7:00 صباحاً",
+    "required": true,
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 31
+  },
+  {
+   "name": "timeToFirstMeal",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "بعد كم وقت من الصحوة بتاكل أو بتشرب أول إشي؟",
+    "placeholder": "مثال: بعد ساعة / ما باكل الصبح",
+    "required": true,
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 32
+  },
+  {
+   "name": "firstMealType",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "شو أول إشي بتاكله أو بتشربه بالعادة؟",
+    "placeholder": "مثال: قهوة، نسكافيه، خبز، بيض، ولا إشي...",
+    "required": true,
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 33
+  },
+  {
+   "name": "dailyMealsCount",
+   "type": "number",
+   "options": null,
+   "config": {
+    "label": "كم وجبة بتاكل عادة خلال اليوم؟",
+    "placeholder": "3",
+    "required": true,
+    "validation": {
+     "min": 1,
+     "max": 15
+    },
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 34
+  },
+  {
+   "name": "mealArrangement",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "كيف بكون ترتيب أكلك بيوم عادي؟",
+    "placeholder": "مثال: قهوة الصبح، غدا بالساعة 2، عشا بالليل، نقرشات بين الوجبات...",
+    "required": true,
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 35
+  },
+  {
+   "name": "bedTime",
+   "type": "text",
+   "options": null,
+   "config": {
+    "label": "بأي ساعة بتنام عادة؟",
+    "placeholder": "مثال: 11:30 مساءً",
+    "required": true,
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 36
+  },
+  {
+   "name": "work_schedule",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "كيف شكل يومك من ناحية شغل، تعليم، بيت أو ورديات؟",
+    "placeholder": "مثال: شغل من 8 لـ5، ورديات، أغلب اليوم بالسيارة، مع الأولاد بالبيت...",
+    "required": true,
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 37
+  },
+  {
+   "name": "biggestMealTime",
+   "type": "pills",
+   "options": [
+    {
+     "value": "morning",
+     "label": "الصبح"
+    },
+    {
+     "value": "midday",
+     "label": "الظهر"
+    },
+    {
+     "value": "evening",
+     "label": "المغرب / بعد الشغل"
+    },
+    {
+     "value": "night",
+     "label": "بالليل"
+    },
+    {
+     "value": "flexible",
+     "label": "ما عندي فرق"
+    }
+   ],
+   "config": {
+    "label": "أي وقت بتحب تكون وجبتك الأكبر؟",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 38
+  },
+  {
+   "name": "dailyFoodDependencies",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "في أكل أو شرب بتحس إنه لازم يكون موجود بيومك؟",
+    "placeholder": "مثال: قهوة، خبز، رز، شوكولاتة، تمر، لبن، مشروب معين...",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 39
+  },
+  {
+   "name": "foodAllergies",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "في حساسية، عدم تحمل، أكل ممنوع عليك أو أكل ما بتحبه؟",
+    "placeholder": "مثال: حساسية حليب، قولون، ما بحب تونا، ما باكل بيض...",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 40
+  },
+  {
+   "name": "fruitPreference",
+   "type": "pills",
+   "options": [
+    {
+     "value": "daily",
+     "label": "نعم، بفضّل يكون في فواكه بشكل يومي"
+    },
+    {
+     "value": "sometimes",
+     "label": "ممكن أحيانًا، بس مش مهم بالنسبة إلي"
+    },
+    {
+     "value": "no",
+     "label": "لا، ما بفضّل يكون في فواكه ببرنامجي"
+    },
+    {
+     "value": "no-preference",
+     "label": "ما عندي تفضيل، اختاروا الأنسب إلي حسب البرنامج"
+    }
+   ],
+   "config": {
+    "label": "هل بتفضّل/ي يكون في فواكه ضمن برنامجك الغذائي؟ وإذا نعم، بأي وتيرة؟",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": true,
+   "is_archived": false,
+   "position": 41
+  },
+  {
+   "name": "fastFoodFrequency",
+   "type": "pills",
+   "options": [
+    {
+     "value": "rare",
+     "label": "نادرًا / تقريبًا ولا مرة"
+    },
+    {
+     "value": "1-2",
+     "label": "1-2 مرات"
+    },
+    {
+     "value": "3-4",
+     "label": "3-4 مرات"
+    },
+    {
+     "value": "5-plus",
+     "label": "5 مرات أو أكثر"
+    }
+   ],
+   "config": {
+    "label": "قديش بتاكل أكل جاهز أو مطاعم بالأسبوع؟",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 42
+  },
+  {
+   "name": "sauceFrequency",
+   "type": "pills",
+   "options": [
+    {
+     "value": "daily",
+     "label": "بشكل يومي"
+    },
+    {
+     "value": "few-days",
+     "label": "عدة مرات بالأسبوع"
+    },
+    {
+     "value": "weekly",
+     "label": "مرة بالأسبوع تقريبًا"
+    },
+    {
+     "value": "rare",
+     "label": "نادرًا"
+    }
+   ],
+   "config": {
+    "label": "كيف علاقتك بالصلصات، المايونيز، الكاتشب أو الإضافات؟",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 43
+  },
+  {
+   "name": "liquidIntake",
+   "type": "pills",
+   "options": [
+    {
+     "value": "under-1l",
+     "label": "أقل من لتر"
+    },
+    {
+     "value": "1-2l",
+     "label": "1-2 لتر"
+    },
+    {
+     "value": "over-2l",
+     "label": "أكثر من 2 لتر"
+    }
+   ],
+   "config": {
+    "label": "قديش تقريبًا بتشرب سوائل باليوم؟",
+    "hint": "ماء، قهوة، شاي، مشروبات دايت أو غيرها",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 44
+  },
+  {
+   "name": "sweet_drinks",
+   "type": "pills",
+   "options": [
+    {
+     "value": "daily",
+     "label": "يوميًا"
+    },
+    {
+     "value": "few-weekly",
+     "label": "عدة مرات بالأسبوع"
+    },
+    {
+     "value": "rare",
+     "label": "نادرًا"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    }
+   ],
+   "config": {
+    "label": "بتشرب مشروبات محلاة؟",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 45
+  },
+  {
+   "name": "sweets_frequency",
+   "type": "pills",
+   "options": [
+    {
+     "value": "daily",
+     "label": "يوميًا تقريبًا"
+    },
+    {
+     "value": "few-weekly",
+     "label": "عدة مرات بالأسبوع"
+    },
+    {
+     "value": "weekly",
+     "label": "مرة بالأسبوع تقريبًا"
+    },
+    {
+     "value": "rare",
+     "label": "نادرًا"
+    }
+   ],
+   "config": {
+    "label": "قديش بتاكل حلويات أو شوكولاتة؟",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 46
+  },
+  {
+   "name": "snacking_pattern",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "في نقرشات بين الوجبات؟ إذا نعم، شو غالبًا؟",
+    "placeholder": "مثال: مكسرات، بسكوت، شوكولاتة، فواكه، شاي مع إشي حلو...",
+    "required": true,
+    "step": "nutrition-and-food"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 47
+  },
+  {
+   "name": "alcoholConsumption",
+   "type": "pills",
+   "options": [
+    {
+     "value": "none",
+     "label": "لا"
+    },
+    {
+     "value": "occasions",
+     "label": "بالمناسبات"
+    },
+    {
+     "value": "weekend",
+     "label": "نهاية الأسبوع"
+    },
+    {
+     "value": "weekly-plus",
+     "label": "أكثر من مرة بالأسبوع"
+    }
+   ],
+   "config": {
+    "label": "في شرب كحول أو مشروبات روحية؟",
+    "hint": "السؤال فقط حتى نقدر نلائم البرنامج لحياتك بدون حكم.",
+    "required": false,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 48
+  },
+  {
+   "name": "cannabisUse",
+   "type": "pills",
+   "options": [
+    {
+     "value": "never",
+     "label": "لا"
+    },
+    {
+     "value": "occasions",
+     "label": "بالمناسبات"
+    },
+    {
+     "value": "weekly",
+     "label": "مرة أو أكثر بالأسبوع"
+    },
+    {
+     "value": "daily",
+     "label": "تقريبًا يوميًا"
+    }
+   ],
+   "config": {
+    "label": "في استعمال كنابيس/حشيش؟",
+    "hint": "السؤال فقط حتى نفهم تأثيره على الشهية، النوم والالتزام — بدون أي حكم.",
+    "required": false,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 49
+  },
+  {
+   "name": "previous_attempts",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "جرّبت قبل تنزل وزن أو تعمل برنامج؟ احكيلي شو صار معك",
+    "placeholder": "شو نجح؟ شو ما زبط؟ وليش وقفت؟",
+    "required": true,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 50
+  },
+  {
+   "name": "biggest_challenge",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "شو أكبر تحدي بتتوقع يوقفك أو يصعّب عليك الالتزام؟",
+    "placeholder": "مثال: شغل، ولاد، جوع بالليل، حلويات، طلعات، قلة وقت، نفسية...",
+    "required": true,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 51
+  },
+  {
+   "name": "seriousnessLevel",
+   "type": "scale",
+   "options": null,
+   "config": {
+    "label": "من 1 لـ10، قديش الموضوع جدي بالنسبة إلك؟",
+    "hint": "1 = بعدني مش جاهز · 10 = جاهز أبدأ وألتزم",
+    "required": true,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 52
+  },
+  {
+   "name": "readinessLevel",
+   "type": "scale",
+   "options": null,
+   "config": {
+    "label": "من 1 لـ10، قديش أنت جاهز تغيّر عاداتك فعليًا؟",
+    "hint": "1 = الموضوع مش أولوية · 10 = مستعد أغيّر وألتزم",
+    "required": true,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 53
+  },
+  {
+   "name": "support_needed",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "بأي نقطة بتحس إنك رح تحتاج دعم أكثر؟",
+    "placeholder": "مثال: أكل، رياضة، نفسية، وقت، طلعات، التزام، ميزان...",
+    "required": true,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 54
+  },
+  {
+   "name": "additionalDetails",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "في أي تفاصيل مهمة ما سألناك عنها وبتحب نعرفها؟",
+    "placeholder": "أي شيء بتحس إنه مهم للفريق...",
+    "required": false,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 55
+  },
+  {
+   "name": "specificRequests",
+   "type": "textarea",
+   "options": null,
+   "config": {
+    "label": "في طلب معين من فريق K.FIT؟",
+    "placeholder": "مثال: بدي وجبات بسيطة، ما بحب أطبخ، بدي أكل يناسب الشغل، بدي تدريب بيت...",
+    "required": false,
+    "step": "lifestyle-challenges-and-commitment"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 56
+  },
+  {
+   "name": "hormonalIssues",
+   "type": "pills",
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    },
+    {
+     "value": "not-sure",
+     "label": "مش متأكدة"
+    }
+   ],
+   "config": {
+    "label": "في مشاكل هرمونات، تكيس مبايض أو لخبطة معروفة؟",
+    "required": true,
+    "showIf": {
+     "field": "gender",
+     "value": "female"
+    },
+    "step": "female-health"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 57
+  },
+  {
+   "name": "menstrualCycle",
+   "type": "pills",
+   "options": [
+    {
+     "value": "regular",
+     "label": "منتظمة"
+    },
+    {
+     "value": "irregular",
+     "label": "مش منتظمة"
+    },
+    {
+     "value": "no-cycle",
+     "label": "ما في دورة حاليًا"
+    },
+    {
+     "value": "prefer-not",
+     "label": "بفضلش أجاوب"
+    }
+   ],
+   "config": {
+    "label": "كيف الدورة الشهرية عندك؟",
+    "required": true,
+    "showIf": {
+     "field": "gender",
+     "value": "female"
+    },
+    "step": "female-health"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 58
+  },
+  {
+   "name": "birthControl",
+   "type": "pills",
+   "options": [
+    {
+     "value": "yes",
+     "label": "نعم"
+    },
+    {
+     "value": "no",
+     "label": "لا"
+    },
+    {
+     "value": "prefer-not",
+     "label": "بفضلش أجاوب"
+    }
+   ],
+   "config": {
+    "label": "في استعمال لحبوب منع حمل، لولب هرموني أو علاج هرموني؟",
+    "required": true,
+    "showIf": {
+     "field": "gender",
+     "value": "female"
+    },
+    "step": "female-health"
+   },
+   "is_system": false,
+   "is_archived": false,
+   "position": 59
+  },
+  {
+   "name": "preferredMealsCount",
+   "type": "pills",
+   "options": [
+    {
+     "value": "2",
+     "label": "2"
+    },
+    {
+     "value": "3",
+     "label": "3"
+    },
+    {
+     "value": "4",
+     "label": "4"
+    },
+    {
+     "value": "5",
+     "label": "5"
+    }
+   ],
+   "config": {
+    "label": "كم وجبة بتحب يكون عندك بالبرنامج؟",
+    "hint": "اختار اللي بتحس إنه واقعي ومريح إلك.",
+    "required": true,
+    "step": "daily-schedule"
+   },
+   "is_system": false,
+   "is_archived": true,
+   "position": 60
+  }
+ ]
+}
