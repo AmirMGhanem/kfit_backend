@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import uuid
+from types import SimpleNamespace
 from typing import Any
 
 from sqlalchemy import func, select
@@ -227,8 +228,9 @@ async def save_form(
 
     Rules that keep existing data safe:
       • system fields can't be removed/archived, and keep name, type, option values;
-      • a field that already has answers keeps its name + type; if it's left out
-        of the save it is archived, never deleted;
+      • any other field can change freely — each save is a new revision and old
+        submissions keep the version they answered; a field with answers that is
+        left out of the save is archived, never deleted;
       • a stale editor (expected_revision != current) gets 409, not a silent overwrite.
     """
     errors: list[str] = []
@@ -309,10 +311,6 @@ async def save_form(
                         f"{label} is used by the system — its answer values are fixed"
                         " (labels can change)"
                     )
-        elif cur.id in used and (
-            f.get("name") != cur.name or f.get("type") != cur.type
-        ):
-            errors.append(f"{label} already has answers — its name and type are fixed")
 
     left_out = [cur for cur in existing if str(cur.id) not in kept_ids]
     for cur in left_out:
@@ -351,6 +349,16 @@ async def save_form(
         else:
             await session.delete(cur)
     await session.flush()
+
+    renamed = [
+        by_id[str(f["id"])]
+        for f in incoming
+        if f.get("id") and by_id[str(f["id"])].name != f["name"]
+    ]
+    for cur in renamed:
+        cur.name = f"__renaming_{cur.id}"
+    if renamed:
+        await session.flush()
 
     final: list[FormField] = []
     for f in incoming:
@@ -422,7 +430,28 @@ def _shown(cfg: dict[str, Any], answers: dict[str, Any]) -> bool:
     return dep in target if isinstance(target, list) else dep == target
 
 
-def validate_answers(fields: list[FormField], answers: dict[str, Any]) -> None:
+async def fields_as_seen(
+    session: AsyncSession, form: Form, revision: int | None
+) -> tuple[list[Any], uuid.UUID | None]:
+    """The questions the client was shown: the revision they loaded (so a form
+    edited while they were filling it in doesn't reject or misfile their answers),
+    else the current ones. Returns (fields, revision_id)."""
+    if revision and revision != form.current_revision:
+        row = await session.scalar(
+            select(FormRevision).where(
+                FormRevision.form_id == form.id, FormRevision.revision == revision
+            )
+        )
+        if row is not None:
+            fields = [
+                SimpleNamespace(**{**f, "id": uuid.UUID(f["id"])})
+                for f in row.snapshot.get("fields") or []
+            ]
+            return fields, row.id
+    return await load_fields(session, form.id), await current_revision_id(session, form)
+
+
+def validate_answers(fields: list[Any], answers: dict[str, Any]) -> None:
     """Server-side mirror of the wizard's required + answer-choice checks."""
     errors: list[str] = []
     for f in fields:
@@ -449,12 +478,17 @@ def validate_answers(fields: list[FormField], answers: dict[str, Any]) -> None:
 async def store_values(
     session: AsyncSession,
     submission_id: uuid.UUID,
-    fields: list[FormField],
+    fields: list[Any],
     answers: dict[str, Any],
 ) -> int:
     """One form_field_values row per answer whose key is a field of the form.
     (The full answers dict is also kept in submissions.payload.)"""
-    by_name = {f.name: f for f in fields}
+    live = set(
+        await session.scalars(
+            select(FormField.id).where(FormField.id.in_([f.id for f in fields]))
+        )
+    )
+    by_name = {f.name: f for f in fields if f.id in live}
     n = 0
     for key, value in answers.items():
         f = by_name.get(key)
